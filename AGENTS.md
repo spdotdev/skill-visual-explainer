@@ -4,7 +4,7 @@ A skill that explains one physical thing with a web page of shaded 3D pictures. 
 
 ## Structure
 - `SKILL.md`: the whole skill. The frontmatter `description` decides when it triggers. The kit sits between `// KIT START` and `// KIT END`; the build command in step 4 copies that block, so keep both markers.
-- `docs/example.png`: the example scene from `SKILL.md`, rendered at 1200 wide in light mode.
+- `docs/without-skill.png`, `docs/with-skill.png`: the comparison in the READMEs. Both are unedited answers of the same Claude model to the same question, one without and one with the skill. Make both again when you replace one.
 - `docs/setup.md`: install steps per host.
 - `README.md` and `README.<lang>.md`: the same content in eight languages. Change all of them together.
 - `tests/`: `test_skill.py` (skill file, links, secrets) and `test_kit.py` (the kit extracts and draws the example).

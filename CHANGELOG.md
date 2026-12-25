@@ -2,6 +2,11 @@
 
 All notable changes to visual-explainer are listed here, newest first.
 
+## Unreleased
+
+### Added
+- README: the same question answered with and without the skill, and a link to anatomy for more detail.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added

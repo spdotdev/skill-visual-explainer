@@ -4,7 +4,21 @@
 
 Een skill voor Claude die dingen uitlegt met duidelijke 3D-plaatjes. Vraag "laat zien welke het is" of "hoe zet ik dit vast", en je krijgt één webpagina met eenvoudige tekeningen, waarop het belangrijke onderdeel oranje is.
 
-![Voorbeeldpagina: staat het water open of dicht, drie plaatjes van een kogelkraan](docs/example.png)
+## Waarom deze skill: twee keer dezelfde vraag
+
+We vroegen Claude (in het Engels): "Laat met plaatjes zien hoe ik aan een kogelkraan zie of het water open of dicht staat."
+
+| Gewone Claude | Claude met deze skill |
+|---|---|
+| ![Gewone Claude: een platte tekening met knoppen, een schuif en een lijst tips](docs/without-skill.png) | ![Met de skill: drie 3D-plaatjes van de kraan met een oranje hendel](docs/with-skill.png) |
+
+- **Het lijkt op het echte ding.** Je ziet de kraan zoals hij op de leiding zit, geen plat schema.
+- **Je ziet waar je moet kijken.** Alleen het belangrijke onderdeel is oranje. In de platte tekening ligt een waterpijl over de hendel.
+- **Je ziet alles tegelijk.** Eén plaatje per situatie, ook voor "halverwege", met één korte regel. Geen schuif, geen lijst om te lezen.
+
+Beide pagina's zijn niet bewerkt, elk één poging, met hetzelfde Claude-model. De kraan is ook het voorbeeld in de skill zelf, en dat helpt hier. Gewone Claude is niet altijd slechter: bij de vraag hoe je een plug in een bakstenen muur zet, werkte zijn platte doorsnede net zo goed.
+
+**Nog meer detail nodig?** Gebruik [anatomy](https://github.com/wheresryan22/anatomy), een skill van een andere maker. Die maakt gedetailleerde, interactieve machines met bewegende delen. Dat kost Claude veel meer werk, dus begin met visual-explainer en stap over als een stilstaand plaatje niet genoeg is.
 
 ## Installeren in de Claude-app (geen technische kennis nodig)
 

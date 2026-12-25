@@ -4,7 +4,21 @@
 
 Un skill pour Claude qui explique les choses avec des images 3D claires. Demandez « montre-moi lequel c'est » ou « comment fixer ça », et vous obtenez une page web avec des dessins simples, où la pièce importante est en orange.
 
-![Page d'exemple : l'eau est-elle ouverte ou fermée, trois images d'une vanne à bille](docs/example.png)
+## Pourquoi ce skill : deux fois la même question
+
+Nous avons demandé à Claude (en anglais) : « Montre-moi en images comment voir si l'eau est ouverte ou fermée sur une vanne à bille. »
+
+| Claude normal | Claude avec ce skill |
+|---|---|
+| ![Claude normal : un dessin plat avec des boutons, un curseur et une liste de conseils](docs/without-skill.png) | ![Avec le skill : trois images 3D de la vanne avec une poignée orange](docs/with-skill.png) |
+
+- **Cela ressemble à l'objet réel.** Vous voyez la vanne comme elle est sur le tuyau, pas un schéma plat.
+- **Vous voyez où regarder.** Seule la pièce importante est orange. Dans le dessin plat, une flèche d'eau cache la poignée.
+- **Tout est visible d'un coup.** Une image par situation, même « à moitié », avec une courte ligne. Pas de curseur, pas de liste à lire.
+
+Les deux pages ne sont pas retouchées, un seul essai chacune, avec le même modèle Claude. La vanne est aussi l'exemple contenu dans le skill, ce qui l'aide ici. Claude normal n'est pas toujours moins bon : pour poser une cheville dans un mur en brique, son dessin plat en coupe marchait tout aussi bien.
+
+**Besoin d'encore plus de détails ?** Utilisez [anatomy](https://github.com/wheresryan22/anatomy), un skill d'un autre auteur. Il crée des machines détaillées et interactives, avec des pièces qui bougent. Cela demande beaucoup plus de travail à Claude : commencez par visual-explainer et passez à anatomy si une image fixe ne suffit pas.
 
 ## Installer dans l'application Claude (sans connaissances techniques)
 

@@ -4,7 +4,21 @@
 
 A skill for Claude that explains things with clear 3D pictures. Ask "show me which one it is" or "how do I fit this", and you get one web page with simple shaded drawings, where the part that matters is orange.
 
-![Example page: is the water on or off, three pictures of a ball valve](docs/example.png)
+## Why use it: the same question, twice
+
+We asked Claude: "Make a visual representation of how I can see whether the water is on or off on a ball valve."
+
+| Normal Claude | Claude with this skill |
+|---|---|
+| ![Normal Claude: a flat drawing with buttons, a slider and a list of tips](docs/without-skill.png) | ![With the skill: three 3D pictures of the valve with an orange handle](docs/with-skill.png) |
+
+- **It looks like the real thing.** You see the valve as it sits on the pipe, not a flat diagram.
+- **You see where to look.** Only the part that matters is orange. In the flat drawing, a water arrow covers the handle.
+- **Everything is visible at once.** One picture per situation, also for "halfway", with one short line each. No slider to move, no list to read.
+
+Both pages are unedited, one try each, with the same Claude model. The valve is also the example inside the skill, which helps it here. Normal Claude is not always worse: when we asked how to put a wall plug in a brick wall, its flat cut-through drawing worked just as well.
+
+**Need even more detail?** Use [anatomy](https://github.com/wheresryan22/anatomy), a skill by another author. It makes detailed, interactive machines with moving parts. It takes Claude much more work, so start with visual-explainer and move up when a still picture is not enough.
 
 ## Install in the Claude app (no technical knowledge needed)
 

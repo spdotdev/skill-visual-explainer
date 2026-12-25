@@ -4,7 +4,21 @@
 
 Ein Skill für Claude, der Dinge mit klaren 3D-Bildern erklärt. Frag „Zeig mir, welches es ist“ oder „Wie befestige ich das“, und du bekommst eine Webseite mit einfachen Zeichnungen, auf denen das entscheidende Teil orange ist.
 
-![Beispielseite: Ist das Wasser an oder aus, drei Bilder eines Kugelhahns](docs/example.png)
+## Warum dieser Skill: zweimal dieselbe Frage
+
+Wir haben Claude (auf Englisch) gebeten: „Zeig mir mit Bildern, woran ich an einem Kugelhahn erkenne, ob das Wasser an oder aus ist.“
+
+| Normales Claude | Claude mit diesem Skill |
+|---|---|
+| ![Normales Claude: eine flache Zeichnung mit Knöpfen, Schieberegler und Tippliste](docs/without-skill.png) | ![Mit dem Skill: drei 3D-Bilder des Hahns mit orangem Griff](docs/with-skill.png) |
+
+- **Es sieht aus wie das echte Teil.** Du siehst den Hahn, wie er am Rohr sitzt, kein flaches Schema.
+- **Du siehst, wohin du schauen musst.** Nur das entscheidende Teil ist orange. In der flachen Zeichnung verdeckt ein Wasserpfeil den Griff.
+- **Alles ist auf einmal sichtbar.** Ein Bild pro Zustand, auch für „halb offen“, mit je einer kurzen Zeile. Kein Regler, keine Liste zum Lesen.
+
+Beide Seiten sind unbearbeitet, je ein Versuch, mit demselben Claude-Modell. Der Hahn ist auch das Beispiel im Skill selbst, das hilft ihm hier. Normales Claude ist nicht immer schlechter: Bei der Frage, wie man einen Dübel in eine Ziegelwand setzt, war seine flache Schnittzeichnung genauso gut.
+
+**Noch mehr Details nötig?** Nimm [anatomy](https://github.com/wheresryan22/anatomy), einen Skill von einem anderen Autor. Er macht detaillierte, interaktive Maschinen mit beweglichen Teilen. Das ist für Claude viel mehr Arbeit, also beginne mit visual-explainer und wechsle, wenn ein stehendes Bild nicht reicht.
 
 ## In der Claude-App installieren (ohne technische Kenntnisse)
 

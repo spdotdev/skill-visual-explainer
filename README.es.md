@@ -4,7 +4,21 @@
 
 Un skill para Claude que explica cosas con imágenes 3D claras. Pide «muéstrame cuál es» o «cómo coloco esto» y recibes una página web con dibujos sencillos, donde la pieza importante es naranja.
 
-![Página de ejemplo: el agua está abierta o cerrada, tres imágenes de una válvula de bola](docs/example.png)
+## Por qué usarlo: la misma pregunta, dos veces
+
+Le pedimos a Claude (en inglés): «Muéstrame con imágenes cómo ver si el agua está abierta o cerrada en una válvula de bola».
+
+| Claude normal | Claude con este skill |
+|---|---|
+| ![Claude normal: un dibujo plano con botones, un control deslizante y una lista de consejos](docs/without-skill.png) | ![Con el skill: tres imágenes 3D de la válvula con la palanca naranja](docs/with-skill.png) |
+
+- **Se parece al objeto real.** Ves la válvula tal como está en la tubería, no un esquema plano.
+- **Ves dónde mirar.** Solo la pieza importante es naranja. En el dibujo plano, una flecha de agua tapa la palanca.
+- **Todo se ve a la vez.** Una imagen por situación, también «a medias», con una línea corta. Sin control que mover ni lista que leer.
+
+Las dos páginas están sin editar, un intento cada una, con el mismo modelo de Claude. La válvula es también el ejemplo que trae el skill, y eso le ayuda aquí. Claude normal no siempre es peor: al preguntar cómo poner un taco en una pared de ladrillo, su dibujo plano en corte funcionó igual de bien.
+
+**¿Necesitas aún más detalle?** Usa [anatomy](https://github.com/wheresryan22/anatomy), un skill de otro autor. Crea máquinas detalladas e interactivas con piezas que se mueven. A Claude le cuesta mucho más trabajo, así que empieza con visual-explainer y pasa a anatomy cuando una imagen fija no baste.
 
 ## Instalar en la aplicación de Claude (sin conocimientos técnicos)
 
