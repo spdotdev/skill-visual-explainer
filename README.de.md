@@ -2,21 +2,29 @@
 
 [English](README.md) | [Nederlands](README.nl.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-Ein Skill für Claude, der Dinge mit klaren 3D-Bildern erklärt. Frag „Zeig mir, welches es ist“ oder „Wie befestige ich das“, und du bekommst eine Webseite mit einfachen Zeichnungen, auf denen das entscheidende Teil orange ist.
+Ein Skill für Claude, der Dinge mit klaren Bildern erklärt. Frag „Zeig mir, welches es ist“ oder „Wie befestige ich das“, und du bekommst eine Webseite. Claude wählt zuerst die Bildart, die es am besten zeigt: eine flache Zeichnung, 3D-Bilder pro Schritt oder eine bewegte Zeichnung. Das entscheidende Teil ist farbig hervorgehoben.
 
 ## Warum dieser Skill: zweimal dieselbe Frage
 
-Wir haben Claude (auf Englisch) gebeten: „Zeig mir mit Bildern, woran ich an einem Kugelhahn erkenne, ob das Wasser an oder aus ist.“
+Wir haben Claude (auf Englisch) gebeten: „Zeig mir Schritt für Schritt mit Bildern, wie man einen flachen Umzugskarton auffaltet und den Boden schließt.“
 
 | Normales Claude | Claude mit diesem Skill |
 |---|---|
-| ![Normales Claude: eine flache Zeichnung mit Knöpfen, Schieberegler und Tippliste](docs/without-skill.png) | ![Mit dem Skill: drei 3D-Bilder des Hahns mit orangem Griff](docs/with-skill.png) |
+| ![Normales Claude: sechs flache Zeichnungen, Beschriftungen laufen über den Karton](docs/without-skill.png) | ![Mit dem Skill: sechs 3D-Bilder desselben Kartons, das Klebeband in Orange](docs/with-skill.png) |
 
-- **Es sieht aus wie das echte Teil.** Du siehst den Hahn, wie er am Rohr sitzt, kein flaches Schema.
-- **Du siehst, wohin du schauen musst.** Nur das entscheidende Teil ist orange. In der flachen Zeichnung verdeckt ein Wasserpfeil den Griff.
-- **Alles ist auf einmal sichtbar.** Ein Bild pro Zustand, auch für „halb offen“, mit je einer kurzen Zeile. Kein Regler, keine Liste zum Lesen.
+- **Du kannst dem Karton folgen.** Er behält in jedem Schritt Größe und Winkel, so siehst du, was sich ändert.
+- **Du siehst, wohin du schauen musst.** Nur das Klebeband, das den Boden zuhält, ist orange. In der flachen Version laufen Beschriftungen über die Zeichnung, und eine ist abgeschnitten.
+- **Weniger zu lesen.** Ein bis zwei kurze Zeilen pro Schritt.
 
-Beide Seiten sind unbearbeitet, je ein Versuch, mit demselben Claude-Modell. Der Hahn ist auch das Beispiel im Skill selbst, das hilft ihm hier. Normales Claude ist nicht immer schlechter: Bei der Frage, wie man einen Dübel in eine Ziegelwand setzt, war seine flache Schnittzeichnung genauso gut.
+Beide Seiten sind unbearbeitet, je ein Versuch, mit demselben Claude-Modell. Der Skill gewinnt nicht immer. In neun Blindvergleichen zu acht Fragen wählte ein anderes Claude siebenmal die Seite mit dem Skill. Zweimal verlor er, beide Male bei der Frage, wie man einen Bettrahmen mit Einhängebeschlägen verbindet. So haben wir getestet (Englisch): [docs/when-to-use.md](docs/when-to-use.md).
+
+## Welches Bild für welche Frage
+
+Du musst nicht wählen, das macht der Skill. Er folgt dieser Regel:
+
+- **Flache Zeichnung:** eine Form, eine Richtung oder etwas Kleines oder Verdecktes. Zum Beispiel Phillips oder Pozidriv, oder ein Dübel in der Wand.
+- **3D-Bilder pro Schritt:** größere Teile, die zusammengehören. Zum Beispiel ein Umzugskarton oder ein Regal an einer Wandleiste.
+- **Bewegte Zeichnung:** wie etwas innen funktioniert. Zum Beispiel ein Schloss oder ein Spülkasten.
 
 **Noch mehr Details nötig?** Nimm [anatomy](https://github.com/wheresryan22/anatomy), einen Skill von einem anderen Autor. Er macht detaillierte, interaktive Maschinen mit beweglichen Teilen. Das ist für Claude viel mehr Arbeit, also beginne mit visual-explainer und wechsle, wenn ein stehendes Bild nicht reicht.
 
@@ -50,11 +58,11 @@ Frag in deinen eigenen Worten, in jeder Sprache. Zum Beispiel:
 
 ## So funktioniert es
 
-Der Zeichencode steckt schon im Skill. Claude schlägt nach, wie das echte Ding aussieht, beschreibt die Teile in einer kurzen Szene, baut die Seite, prüft sie einmal und gibt dir das Ergebnis. Weil Claude den Zeichencode nicht selbst schreibt, kostet eine Seite wenig.
+Der Zeichencode steckt schon im Skill. Claude schlägt nach, wie das echte Ding aussieht, beschreibt die Teile in einer kurzen Szene, baut die Seite, prüft sie einmal und gibt dir das Ergebnis. Claude schreibt den 3D-Zeichencode nicht selbst. In unseren Tests verbrauchte eine Seite trotzdem etwa 1,6-mal so viel wie normales Claude.
 
 ## Grenzen
 
-- Er ist für greifbare Dinge mit eher einfachen Formen. Die Bilder bewegen sich nicht.
+- Die 3D-Bilder sind für greifbare Dinge mit eher einfachen Formen, und sie bewegen sich nicht.
 - Er ist nicht für Diagramme, Zahlen oder Karten.
 - Claude kann sich irren, wie ein Teil aussieht. Vergleiche mit dem echten Ding, bevor du etwas kaufst oder zerlegst.
 

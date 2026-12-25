@@ -2,21 +2,29 @@
 
 [English](README.md) | **Nederlands** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-Een skill voor Claude die dingen uitlegt met duidelijke 3D-plaatjes. Vraag "laat zien welke het is" of "hoe zet ik dit vast", en je krijgt één webpagina met eenvoudige tekeningen, waarop het belangrijke onderdeel oranje is.
+Een skill voor Claude die dingen uitlegt met duidelijke plaatjes. Vraag "laat zien welke het is" of "hoe zet ik dit vast", en je krijgt één webpagina. Claude kiest eerst het soort plaatje dat het het best laat zien: een platte tekening, 3D-plaatjes per stap of een tekening die beweegt. Het belangrijke onderdeel valt op door de kleur.
 
 ## Waarom deze skill: twee keer dezelfde vraag
 
-We vroegen Claude (in het Engels): "Laat met plaatjes zien hoe ik aan een kogelkraan zie of het water open of dicht staat."
+We vroegen Claude (in het Engels): "Laat stap voor stap met plaatjes zien hoe je een platte verhuisdoos uitvouwt en de bodem sluit."
 
 | Gewone Claude | Claude met deze skill |
 |---|---|
-| ![Gewone Claude: een platte tekening met knoppen, een schuif en een lijst tips](docs/without-skill.png) | ![Met de skill: drie 3D-plaatjes van de kraan met een oranje hendel](docs/with-skill.png) |
+| ![Gewone Claude: zes platte tekeningen, met tekst die over de doos loopt](docs/without-skill.png) | ![Met de skill: zes 3D-plaatjes van dezelfde doos, met de tape in oranje](docs/with-skill.png) |
 
-- **Het lijkt op het echte ding.** Je ziet de kraan zoals hij op de leiding zit, geen plat schema.
-- **Je ziet waar je moet kijken.** Alleen het belangrijke onderdeel is oranje. In de platte tekening ligt een waterpijl over de hendel.
-- **Je ziet alles tegelijk.** Eén plaatje per situatie, ook voor "halverwege", met één korte regel. Geen schuif, geen lijst om te lezen.
+- **Je kunt de doos volgen.** Hij houdt in elke stap dezelfde grootte en hoek, dus je ziet wat er verandert.
+- **Je ziet waar je moet kijken.** De tape die de bodem dichthoudt is het enige oranje onderdeel. In de platte versie loopt tekst over de tekening en is één tekst afgekapt.
+- **Minder te lezen.** Eén of twee korte regels per stap.
 
-Beide pagina's zijn niet bewerkt, elk één poging, met hetzelfde Claude-model. De kraan is ook het voorbeeld in de skill zelf, en dat helpt hier. Gewone Claude is niet altijd slechter: bij de vraag hoe je een plug in een bakstenen muur zet, werkte zijn platte doorsnede net zo goed.
+Beide pagina's zijn niet bewerkt, elk één poging, met hetzelfde Claude-model. De skill wint niet altijd. In negen blinde vergelijkingen over acht vragen koos een andere Claude zeven keer de pagina van de skill. Twee keer verloor hij, beide keren bij de vraag hoe je een bedframe met haakplaten in elkaar zet. Zo hebben we getest (Engels): [docs/when-to-use.md](docs/when-to-use.md).
+
+## Welk plaatje bij welke vraag
+
+Je hoeft niet te kiezen, dat doet de skill. Dit is de regel:
+
+- **Platte tekening:** een vorm, een richting, of iets kleins of verborgens. Bijvoorbeeld Phillips of Pozidriv, of een plug in de muur.
+- **3D-plaatjes per stap:** grotere delen die in elkaar gaan. Bijvoorbeeld een verhuisdoos, of een plank aan een muurlat.
+- **Bewegende tekening:** hoe iets van binnen werkt. Bijvoorbeeld een slot of een stortbak.
 
 **Nog meer detail nodig?** Gebruik [anatomy](https://github.com/wheresryan22/anatomy), een skill van een andere maker. Die maakt gedetailleerde, interactieve machines met bewegende delen. Dat kost Claude veel meer werk, dus begin met visual-explainer en stap over als een stilstaand plaatje niet genoeg is.
 
@@ -50,11 +58,11 @@ Vraag het in je eigen woorden, in elke taal. Bijvoorbeeld:
 
 ## Hoe het werkt
 
-De tekencode zit al in de skill. Claude zoekt op hoe het echte ding eruitziet, beschrijft de onderdelen in een korte scène, bouwt de pagina, controleert die één keer en geeft je het resultaat. Omdat Claude de tekencode niet zelf schrijft, kost een pagina weinig.
+De tekencode zit al in de skill. Claude zoekt op hoe het echte ding eruitziet, beschrijft de onderdelen in een korte scène, bouwt de pagina, controleert die één keer en geeft je het resultaat. Claude schrijft de 3D-tekencode niet zelf. In onze tests verbruikte een pagina toch ongeveer 1,6 keer zoveel als gewone Claude.
 
 ## Beperkingen
 
-- Het is voor tastbare dingen met vrij eenvoudige vormen. De plaatjes bewegen niet.
+- De 3D-plaatjes zijn voor tastbare dingen met vrij eenvoudige vormen, en ze bewegen niet.
 - Het is niet voor grafieken, cijfers of kaarten.
 - Claude kan zich vergissen in hoe een onderdeel eruitziet. Vergelijk met het echte ding voordat je iets koopt of uit elkaar haalt.
 

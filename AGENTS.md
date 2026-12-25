@@ -1,10 +1,11 @@
 # visual-explainer
 
-A skill that explains one physical thing with a web page of shaded 3D pictures. The agent writes only a short scene; the drawing code (the kit) is inside `SKILL.md`.
+A skill that explains one thing with a web page of pictures. It first chooses the kind of picture, then draws. For 3D the agent writes only a short scene; the drawing code (the kit) is inside `SKILL.md`.
 
 ## Structure
 - `SKILL.md`: the whole skill. The frontmatter `description` decides when it triggers. The kit sits between `// KIT START` and `// KIT END`; the build command in step 4 copies that block, so keep both markers.
 - `docs/without-skill.png`, `docs/with-skill.png`: the comparison in the READMEs. Both are unedited answers of the same Claude model to the same question, one without and one with the skill. Make both again when you replace one.
+- `docs/when-to-use.md`: the tests behind the "Choose first" table in `SKILL.md`. Change the table only with a new comparison, and add its result here.
 - `docs/setup.md`: install steps per host.
 - `README.md` and `README.<lang>.md`: the same content in eight languages. Change all of them together.
 - `tests/`: `test_skill.py` (skill file, links, secrets) and `test_kit.py` (the kit extracts and draws the example).

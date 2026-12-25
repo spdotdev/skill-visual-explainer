@@ -1,19 +1,42 @@
 ---
 name: visual-explainer
-description: Use whenever the person asks for a visual representation, to show or explain something visually, or a picture of a part or steps, e.g. "show me which wiper mount I have". Makes one web page with clear 3D pictures, cheaply. Not for data charts or moving machines.
+description: Use whenever the person asks for a visual representation, to show or explain something visually, or a picture of a part or steps, e.g. "show me how this shelf hangs". Picks the clearest kind first (flat drawing, 3D step pictures, moving drawing or anatomy), then makes one web page. Not for data charts.
 ---
 
 # Visual explainer
 
-Makes a page of solid, shaded 3D pictures that explain one physical thing. The drawing code is already written, at the bottom of this file. You write only a short scene: about 1,000 to 3,000 characters for a whole page. Never write SVG paths by hand and never retype the kit.
+Makes one page that explains a thing with pictures. First choose the kind of picture, because 3D is not always the clearest.
 
-**Use something else when** one sentence is enough (write it), a good photo exists (link it), it is numbers (chart), it is an abstract flow or system (boxes and labelled arrows), or the person wants a moving, interactive or very detailed machine (the anatomy skill if it is installed, which costs far more).
+## Choose first
+
+Ask: **what must the person see to get the answer?** Take the first row that fits.
+
+| They must see | Make | Example |
+|---|---|---|
+| Nothing, a sentence does it | the sentence | "Left is loose" |
+| The exact real part, and a good photo exists | a link to the photo | a car part number |
+| Numbers | a chart | cost per month |
+| Who talks to whom, an order of events, a system | flat boxes and labelled arrows | how a web page loads |
+| Parts moving together inside a machine | a flat cut-through that moves, with play and a slider | how a lock opens |
+| The same, but the person asks for a detailed or 3D interactive machine | the anatomy skill if it is installed; it costs far more, so say so first | an engine they can take apart |
+| An outline or a direction, clear from straight above, in front or the side | a flat drawing from that side | Torx or hex, valve handle along or across |
+| Something small or hidden: in a wall, in a hole, or where a hook, thread or slot grips | a flat cut-through or side view per step | a wall plug in brick, hook plates on a bed |
+| Large, simple parts that go together, with the place where they meet visible from outside | **the 3D kit below** | hanging a shelf on a cleat |
+| The same object in two or more states or steps | **the 3D kit below**, one picture per state | pipe bend with and without water |
+
+For a flat drawing, write the SVG yourself and skip the kit. Keep to this: one picture per state or step, side by side, all visible without a click. Real colours and materials. Only the telling part in a strong colour. Zoom in until the telling part is large, even when the rest falls outside the picture. No arrow or label on top of the telling part. Every arrow points the way the thing really moves. Then do steps 1, 2, 5 and 6 below.
+
+This table comes from blind comparisons, see `docs/when-to-use.md` in the repository.
+
+## The 3D kit
+
+The drawing code is already written, at the bottom of this file. You write only a short scene: about 1,000 to 3,000 characters for a whole page. Never write SVG paths for it by hand and never retype the kit.
 
 ## Steps
 
 1. **Check the facts.** Look up what the real part looks like and what it gets confused with. Similar names often mean different parts. If you only found text and no photo, say so in `note`.
 2. **Choose the telling part.** The one thing the person must spot. It is the only thing in `accent`. The page title says it in plain words ("Look for a bar across a slot").
-3. **Write `scene.js`** (see below). For "which one is it": one picture per option, look-alikes included, `yes:1` on the right one. For "how do I": one picture per action, showing the parts together, with one arrow for the movement.
+3. **Write `scene.js`** (see below). For "which one is it": one picture per option, look-alikes included. Put `yes:1` only on the one right answer; leave it out when every picture is just a state or a step. For "how do I": one picture per action, showing the parts together, with one arrow for the movement.
 4. **Build.** `SKILL` is the folder this file was loaded from:
 
 ```bash
@@ -44,7 +67,7 @@ World axes: **x** runs right and toward the viewer, **y** runs right and away, *
 - `holes`: `[{o:outline, inside:[items], depth}]`. It goes through unless you give `depth`. Things in a hole go in `inside`. Split anything that also sticks out.
 - Solids may touch but not overlap. Order is worked out for you. For tilted parts that are close together, list the far one first.
 - To show the inside of something, draw it cut open: leave out the half nearest the viewer.
-- `cam:{az,el}`: default 48 and 36. Raise `el` to 45 to 50 to look into a slot. Raise `az` to see long things more from the side.
+- `cam:{az,el}`: default 48 and 36. Raise `el` to 45 to 50 to look into a slot. Raise it to 75 when an outline on top is what counts, because a tilted view squashes it. Raise `az` to see long things more from the side.
 - Pictures in one section share angle and scale. Start a new section when the size changes a lot.
 - Captions: a bold verdict or action of at most 5 words, then one short line. No other text in the picture.
 

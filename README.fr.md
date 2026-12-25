@@ -2,21 +2,29 @@
 
 [English](README.md) | [Nederlands](README.nl.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-Un skill pour Claude qui explique les choses avec des images 3D claires. Demandez « montre-moi lequel c'est » ou « comment fixer ça », et vous obtenez une page web avec des dessins simples, où la pièce importante est en orange.
+Un skill pour Claude qui explique les choses avec des images claires. Demandez « montre-moi lequel c'est » ou « comment fixer ça », et vous obtenez une page web. Claude choisit d'abord le type d'image le plus clair : un dessin plat, des images 3D par étape ou un dessin animé. La pièce importante ressort en couleur.
 
 ## Pourquoi ce skill : deux fois la même question
 
-Nous avons demandé à Claude (en anglais) : « Montre-moi en images comment voir si l'eau est ouverte ou fermée sur une vanne à bille. »
+Nous avons demandé à Claude (en anglais) : « Montre-moi en images, étape par étape, comment déplier un carton de déménagement et fermer le fond. »
 
 | Claude normal | Claude avec ce skill |
 |---|---|
-| ![Claude normal : un dessin plat avec des boutons, un curseur et une liste de conseils](docs/without-skill.png) | ![Avec le skill : trois images 3D de la vanne avec une poignée orange](docs/with-skill.png) |
+| ![Claude normal : six dessins plats, avec du texte par-dessus le carton](docs/without-skill.png) | ![Avec le skill : six images 3D du même carton, avec le ruban adhésif en orange](docs/with-skill.png) |
 
-- **Cela ressemble à l'objet réel.** Vous voyez la vanne comme elle est sur le tuyau, pas un schéma plat.
-- **Vous voyez où regarder.** Seule la pièce importante est orange. Dans le dessin plat, une flèche d'eau cache la poignée.
-- **Tout est visible d'un coup.** Une image par situation, même « à moitié », avec une courte ligne. Pas de curseur, pas de liste à lire.
+- **Vous suivez le carton.** Il garde la même taille et le même angle à chaque étape : vous voyez ce qui change.
+- **Vous voyez où regarder.** Seul le ruban qui ferme le fond est orange. Dans la version plate, du texte passe sur le dessin et une légende est coupée.
+- **Moins à lire.** Une ou deux lignes courtes par étape.
 
-Les deux pages ne sont pas retouchées, un seul essai chacune, avec le même modèle Claude. La vanne est aussi l'exemple contenu dans le skill, ce qui l'aide ici. Claude normal n'est pas toujours moins bon : pour poser une cheville dans un mur en brique, son dessin plat en coupe marchait tout aussi bien.
+Les deux pages ne sont pas retouchées, un seul essai chacune, avec le même modèle Claude. Le skill ne gagne pas toujours. Sur neuf comparaisons à l'aveugle portant sur huit questions, un autre Claude a choisi sept fois la page faite avec le skill. Il a perdu deux fois, les deux sur l'assemblage d'un cadre de lit avec des plaques à crochets. Notre méthode (en anglais) : [docs/when-to-use.md](docs/when-to-use.md).
+
+## Quelle image pour quelle question
+
+Vous n'avez pas à choisir, le skill le fait. Voici sa règle :
+
+- **Dessin plat :** une forme, un sens, ou une chose petite ou cachée. Par exemple Phillips ou Pozidriv, ou une cheville dans un mur.
+- **Images 3D par étape :** des pièces plus grandes qui s'assemblent. Par exemple un carton de déménagement, ou une étagère sur un tasseau mural.
+- **Dessin animé :** le fonctionnement interne. Par exemple une serrure ou une chasse d'eau.
 
 **Besoin d'encore plus de détails ?** Utilisez [anatomy](https://github.com/wheresryan22/anatomy), un skill d'un autre auteur. Il crée des machines détaillées et interactives, avec des pièces qui bougent. Cela demande beaucoup plus de travail à Claude : commencez par visual-explainer et passez à anatomy si une image fixe ne suffit pas.
 
@@ -50,11 +58,11 @@ Demandez avec vos propres mots, dans n'importe quelle langue. Par exemple :
 
 ## Comment ça marche
 
-Le code de dessin est déjà dans le skill. Claude cherche à quoi ressemble l'objet réel, décrit ses pièces dans une courte scène, construit la page, la vérifie une fois et vous donne le résultat. Comme Claude n'écrit pas lui-même le code de dessin, une page coûte peu.
+Le code de dessin est déjà dans le skill. Claude cherche à quoi ressemble l'objet réel, décrit ses pièces dans une courte scène, construit la page, la vérifie une fois et vous donne le résultat. Claude n'écrit pas lui-même le code de dessin 3D. Dans nos tests, une page a tout de même consommé environ 1,6 fois plus que Claude normal.
 
 ## Limites
 
-- Il convient aux objets physiques de formes assez simples. Les images ne bougent pas.
+- Les images 3D conviennent aux objets physiques de formes assez simples, et elles ne bougent pas.
 - Il ne convient pas aux graphiques, aux chiffres ni aux cartes.
 - Claude peut se tromper sur l'aspect d'une pièce. Comparez avec l'objet réel avant d'acheter ou de démonter.
 
